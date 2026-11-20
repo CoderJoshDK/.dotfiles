@@ -32,7 +32,7 @@ return {
             javascript = { "prettierd", "prettier", stop_after_first = true },
             typescript = { "prettierd", "prettier", stop_after_first = true },
             typescriptreact = { "prettierd", "prettier", stop_after_first = true },
-            markdown = { "markdownlint", "markdownlint-cli2", stop_after_first = true },
+            markdown = { "prettier", "markdownlint-cli2", "markdown-toc" },
             rust = { "rustfmt", lsp_format = "fallback", args = { "+nightly" } },
             ruby = { "rubocop_internal", "rubocop", stop_after_first = true },
             eruby = { lsp_format = "fallback" },
