@@ -192,7 +192,7 @@ table.insert(M, {
         local mason_lspconfig = require("mason-lspconfig")
 
         mason_lspconfig.setup({
-            automatic_enable = { exclude = { "ty" } },
+            automatic_enable = { exclude = { "basedpyright" } },
             ensure_installed = { "ruff", "rust_analyzer", "basedpyright", "ty", "lua_ls", "ruby_lsp" }
         })
     end,
