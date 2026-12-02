@@ -6,8 +6,6 @@ return {
 
     'NMAC427/guess-indent.nvim', -- Detect tabstop and shiftwidth automatically
 
-    'mfussenegger/nvim-ansible',
-
     -- Useful plugin to show you pending keybinds.
     {
         'folke/which-key.nvim',
