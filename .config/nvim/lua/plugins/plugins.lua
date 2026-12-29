@@ -133,10 +133,4 @@ return {
         ---@type render.md.UserConfig
         opts = {},
     },
-    -- "gc" to comment visual regions/lines
-    {
-        'numToStr/Comment.nvim',
-        event = "BufEnter",
-        opts = {}
-    },
 }

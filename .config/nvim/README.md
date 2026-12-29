@@ -5,7 +5,7 @@ This config is not made for others. But feel free to take inspiration or ~~steal
 
 ## Setup
 
-Use Neovim 0.12 or newer (required by the current nvim-treesitter `main` branch).
+Use Neovim 0.13 or newer.
 On first launch, lazy.nvim installs plugins and Mason installs the configured language servers.
 Git and a C compiler are needed for plugin/parser installation; completion currently uses Blink's
 Lua fuzzy matcher.

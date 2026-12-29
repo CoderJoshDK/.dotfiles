@@ -18,20 +18,28 @@ vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = tr
 vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- Diagnostic keymaps
-vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end,
+local function open_diagnostic(_, bufnr)
+    vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+end
+vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1, on_jump = open_diagnostic }) end,
     { desc = 'Go to previous diagnostic message' })
-vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end,
+vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1, on_jump = open_diagnostic }) end,
     { desc = 'Go to next diagnostic message' })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostics list' })
 
--- [[ Highlight on yank ]]
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
--- See `:help vim.hl.on_yank()`
-vim.api.nvim_create_autocmd('TextYankPost', {
-    desc = 'Highlight when yanking (copying) text',
-    group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
+-- Clear search highlights and multicursors (the default key, <C-l>, moves between windows)
+vim.keymap.set('n', '<Esc>', function()
+    vim.cmd.nohlsearch()
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+end, { desc = 'Clear search highlights and multicursors' })
+
+-- [[ Highlight on yank and paste ]]
+-- See `:help vim.hl.hl_op()`
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+    desc = 'Highlight yanked (copied) and pasted text',
+    group = vim.api.nvim_create_augroup('highlight-yank-put', { clear = true }),
     callback = function()
-        vim.hl.on_yank()
+        vim.hl.hl_op()
     end,
 })
 

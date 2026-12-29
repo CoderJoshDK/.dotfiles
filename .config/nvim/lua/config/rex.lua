@@ -68,11 +68,22 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
 vim.api.nvim_create_autocmd("SessionWritePost", {
     group = group,
     callback = function()
-        local argv = { "nvim", "-S", vim.v.this_session }
+        if vim.v.this_session ~= file then
+            -- Not our session, so don't report it. :restart writes one just before it starts
+            -- the new server, which needs the token. Clear it again once :restart is done.
+            vim.env.OSC7577_TOKEN = token
+            vim.schedule(function() vim.env.OSC7577_TOKEN = nil end)
+            return
+        end
+        local ui = vim.api.nvim_list_uis()[1]
+        if not ui then return end
+        local argv = { "nvim", "-S", file }
         for i, arg in ipairs(argv) do argv[i] = vim.base64.encode(arg) end
-        -- This process is Neovim's server. The terminal runs its parent, the TUI.
+        -- This process is Neovim's server. The terminal runs the TUI, which is not our
+        -- parent after :restart.
+        local pid = vim.api.nvim_get_chan_info(ui.chan).client.attributes.pid
         local body = ("pid=%d:time=%d:argv=%s"):format(
-            vim.uv.os_getppid(), os.time(), table.concat(argv, ","))
+            pid, os.time(), table.concat(argv, ","))
         local mac = vim.fn.sha256(body .. ":" .. token)
         io.stderr:write("\27]7577;", body, ":mac=", mac, "\27\\")
     end,
