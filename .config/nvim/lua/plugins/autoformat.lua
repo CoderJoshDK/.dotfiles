@@ -33,9 +33,15 @@ return {
             typescript = { "prettierd", "prettier", stop_after_first = true },
             typescriptreact = { "prettierd", "prettier", stop_after_first = true },
             markdown = { "prettier", "markdownlint-cli2", "markdown-toc" },
-            rust = { "rustfmt", lsp_format = "fallback", args = { "+nightly" } },
+            rust = { "rustfmt" },
             ruby = { "rubocop_internal", "rubocop", stop_after_first = true },
             eruby = { lsp_format = "fallback" },
+        },
+        formatters = {
+            rustfmt = {
+                -- rustup and rustfmt search upwards from here for the project's toolchain and config
+                cwd = function(_, ctx) return ctx.dirname end,
+            },
         },
         -- Set up format-on-save
         format_on_save = { timeout_ms = 1000, lsp_format = "fallback" }, -- Customize formatters

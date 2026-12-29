@@ -111,7 +111,7 @@ return {
                 section_separators = '',
             },
             extensions = {
-                'nvim-tree', 'fugitive', 'quickfix', 'trouble'
+                'fugitive', 'quickfix', 'trouble'
             },
 
         },
